@@ -1,10 +1,3 @@
-add_library ( coreLib STATIC
-     LoginAuthentication.cpp
-     LoginAuthentication.hpp
+add_subdirectory(
+    LoginAuthentication
 )
-
-# add_executable ( LoginAuthentication
-#      LoginAuthentication/LoginAuthentication.cpp
-#      LoginAuthentication/LoginAuthentication.hpp
-# )
-
