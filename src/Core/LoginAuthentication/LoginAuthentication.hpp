@@ -17,6 +17,7 @@ public:
     LoginAuthentication(QObject* parent = nullptr);
     Q_INVOKABLE void login(QString email, QString password); // to send it to the server
     Q_INVOKABLE void fetchProfile();
+    Q_INVOKABLE void tryAutoLogin();
     // callable Inside QML
 
     bool loading();

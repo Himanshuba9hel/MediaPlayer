@@ -48,7 +48,6 @@ void LoginAuthentication::login(QString email, QString password)
 
 void LoginAuthentication::fetchProfile()
 {
-    setLoading(true);
     QUrl url("http://127.0.0.1:8000/profile");
     QNetworkRequest request(url);
     request.setRawHeader("Authorization", "Bearer "+m_token.toUtf8());
@@ -56,12 +55,12 @@ void LoginAuthentication::fetchProfile()
     QNetworkReply* reply = manager.get(request);
 
     connect(reply, &QNetworkReply::finished, this, [this, reply](){
-        setLoading(false);
         if(reply->error() == QNetworkReply::NoError)
         {
             auto json = QJsonDocument::fromJson(reply->readAll()).object();
             QString user = json["user"].toString();
             QString email = json["email"].toString();
+            emit loginSuccessful();
             emit fetchProfileSuccessful(user, email);
             qInfo()<<m_token;
         }
@@ -70,6 +69,15 @@ void LoginAuthentication::fetchProfile()
         }
         reply->deleteLater();
     });
+}
+
+void LoginAuthentication::tryAutoLogin()
+{
+    getToken();
+    if(!m_token.isEmpty())
+    {
+        fetchProfile();
+    }
 }
 
 bool LoginAuthentication::loading()
