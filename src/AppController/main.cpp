@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
     loginAuthenticate.login("test@example.com","mypassword"); // True Positive
     // loginAuthenticate.login("test@gmail.com","mypassword"); // False Negative
 
-    const QUrl url(QStringLiteral("qrc:/MediaPlayer/main.qml"));
+    const QUrl url(QStringLiteral("qrc:/MediaPlayer/Main/main.qml"));
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreated,
