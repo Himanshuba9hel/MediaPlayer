@@ -26,8 +26,6 @@ void LoginAuthentication::login(QString email, QString password)
         {
             auto json = QJsonDocument::fromJson(reply->readAll()).object();
             m_token = json["token"].toString();
-            emit loginSuccessful();
-
             if(rememberStatus)
             {
                 storeToken();
@@ -37,7 +35,8 @@ void LoginAuthentication::login(QString email, QString password)
                 clearToken();
             }
 
-            qInfo()<<m_token; 
+            qInfo()<<m_token;
+            emit loginSuccessful();
         }
         else {
             emit loginFailed();
@@ -48,6 +47,7 @@ void LoginAuthentication::login(QString email, QString password)
 
 void LoginAuthentication::fetchProfile()
 {
+    setLoading(true);
     QUrl url("http://127.0.0.1:8000/profile");
     QNetworkRequest request(url);
     request.setRawHeader("Authorization", "Bearer "+m_token.toUtf8());
@@ -55,16 +55,22 @@ void LoginAuthentication::fetchProfile()
     QNetworkReply* reply = manager.get(request);
 
     connect(reply, &QNetworkReply::finished, this, [this, reply](){
+        setLoading(false);
         if(reply->error() == QNetworkReply::NoError)
         {
             auto json = QJsonDocument::fromJson(reply->readAll()).object();
             QString user = json["user"].toString();
             QString email = json["email"].toString();
-            emit loginSuccessful();
             emit fetchProfileSuccessful(user, email);
             qInfo()<<m_token;
         }
         else {
+            const int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if(statusCode == 401 || statusCode == 403)
+            {
+                m_token.clear();
+                clearToken();
+            }
             emit fetchProfileFailed();
         }
         reply->deleteLater();
@@ -73,7 +79,7 @@ void LoginAuthentication::fetchProfile()
 
 void LoginAuthentication::tryAutoLogin()
 {
-    getToken();
+    m_token = getToken();
     if(!m_token.isEmpty())
     {
         fetchProfile();
