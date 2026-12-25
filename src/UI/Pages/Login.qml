@@ -22,7 +22,7 @@ Item {
             height: 80
             radius: 10
             color:"#262B38"
-            border.color: "#40444E"
+            border.color: "#404349"
             border.width: 1
             Layout.alignment: Qt.AlignHCenter
 
@@ -60,11 +60,11 @@ Item {
         Rectangle
         {
             id: loginArea
-            width: 300
-            height: 350
+            width: 350
+            height: 400
             color: "#262B38"
             radius: 10
-            border.color: "#40444E"
+            border.color: "#404349"
             border.width: 1
             Layout.alignment: Qt.AlignHCenter
 
@@ -81,12 +81,30 @@ Item {
 
                 Text {
                     id: signIndescription
-                    text: qsTr("text")
+                    text: qsTr("Sign in to access your video library")
+                    font.pixelSize: 17
+                    color: "#f2f2f2"
                 }
 
                 Rectangle
                 {
-                    id: email
+                    id: emailArea
+                    width: 300
+                    height: 40
+                    radius: 10
+                    color: "#40444E"
+                    border.color: "#404349"
+                    border.width: 1
+                    Layout.alignment: Qt.AlignHCenter
+
+                    TextArea {
+                        id: emailText
+                        placeholderText: "Email"
+                        font.pixelSize: 17
+                        color: "#f2f2f2"
+                        opacity: 0.5
+                        anchors.fill: parent
+                    }
                 }
 
                 Rectangle
