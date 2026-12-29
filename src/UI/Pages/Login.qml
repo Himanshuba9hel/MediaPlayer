@@ -203,6 +203,17 @@ Item {
                         color: "#f2f2f2"
                         anchors.centerIn: parent
                     }
+
+                    MouseArea
+                    {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+
+                        onClicked:
+                        {
+                            console.log("SignIn button clicked!")
+                        }
+                    }
                 }
             }
         }

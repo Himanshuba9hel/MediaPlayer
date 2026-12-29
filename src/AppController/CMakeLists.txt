@@ -1,5 +1,6 @@
 add_executable (App
     main.cpp
+    App.hpp App.cpp
 )
 target_include_directories(App
     PRIVATE ${CMAKE_SOURCE_DIR}/src/Core/LoginAuthentication)
