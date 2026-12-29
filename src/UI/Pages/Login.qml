@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Controls.Basic
 
 Item {
 
@@ -71,6 +72,7 @@ Item {
             ColumnLayout
             {
                 anchors.centerIn: parent
+                spacing: 20
                 Text {
                     id: welcome
                     text: qsTr("Welcome Back")
@@ -84,10 +86,11 @@ Item {
                     text: qsTr("Sign in to access your video library")
                     font.pixelSize: 17
                     color: "#f2f2f2"
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: -20
                 }
 
-                Rectangle
-                {
+                Rectangle {
                     id: emailArea
                     width: 300
                     height: 40
@@ -97,38 +100,109 @@ Item {
                     border.width: 1
                     Layout.alignment: Qt.AlignHCenter
 
-                    TextArea {
+                    TextField {
                         id: emailText
-                        placeholderText: "Email"
-                        font.pixelSize: 17
+                        placeholderText: qsTr("Email")
+                        placeholderTextColor: "#8A909E"
+                        font.pixelSize: 14
                         color: "#f2f2f2"
-                        opacity: 0.5
+                        verticalAlignment: TextInput.AlignVCenter
+                        leftPadding: 10
+                        rightPadding: 10
                         anchors.fill: parent
+                        background: null
                     }
                 }
 
-                Rectangle
-                {
+                Rectangle {
                     id: passwordArea
+                    width: 300
+                    height: 40
+                    radius: 10
+                    color: "#40444E"
+                    border.color: "#404349"
+                    border.width: 1
+                    Layout.alignment: Qt.AlignHCenter
+
+                    TextField {
+                        id: passwordText
+                        placeholderText: qsTr("Password")
+                        placeholderTextColor: "#8A909E"
+                        font.pixelSize: 14
+                        color: "#f2f2f2"
+                        verticalAlignment: TextInput.AlignVCenter
+                        leftPadding: 10
+                        rightPadding: 10
+                        anchors.fill: parent
+                        background: null
+                        echoMode: TextInput.Password
+                    }
                 }
 
-                RowLayout
-                {
-                    CheckBox
-                    {
+                RowLayout {
+                    CheckBox {
                         id: rememberMe
+                        text: qsTr("Remember me")
+                        checked: false
+                        font.pixelSize: forgetPassword.font.pixelSize
+                        font.family: forgetPassword.font.family
+
+                        indicator: Rectangle {
+                            implicitWidth: 16
+                            implicitHeight: 16
+                            x: rememberMe.leftPadding
+                            y: parent.height / 2 - height / 2
+                            radius: 3
+                            color: rememberMe.checked ? "#4f8cff" : "#40444E"
+                            border.color: rememberMe.checked ? "#4f8cff" : "#6b7280"
+                            border.width: 1
+
+                            Text {
+                                anchors.centerIn: parent
+                                visible: rememberMe.checked
+                                text: "✓"
+                                color: "#ffffff"
+                                font.pixelSize: 11
+                                font.bold: true
+                            }
+                        }
+
+                        contentItem: Text {
+                            text: rememberMe.text
+                            font: rememberMe.font
+                            color: forgetPassword.color
+                            verticalAlignment: Text.AlignVCenter
+                            leftPadding: rememberMe.indicator.width + rememberMe.spacing
+                        }
                     }
 
-                    Text
-                    {
+                    Item {
+                        Layout.fillWidth: true
+                    }
+
+                    Text {
                         id: forgetPassword
-                        text: qsTr("text")
+                        font.pixelSize: 14
+                        color: "#f2f2f2"
+                        text: qsTr("Forget Password?")
                     }
                 }
 
                 Rectangle
                 {
                     id: signInBtn
+                    width: 300
+                    height: 40
+                    radius: 10
+                    color: "red"
+                    Layout.alignment: Qt.AlignCenter
+
+                    Text {
+                        text: qsTr("Sign In")
+                        font.pixelSize: 17
+                        color: "#f2f2f2"
+                        anchors.centerIn: parent
+                    }
                 }
             }
         }
