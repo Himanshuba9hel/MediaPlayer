@@ -5,7 +5,7 @@ Window {
     width: 1920
     height: 1080
     visible: true
-    title: qsTr("LUNAR")
+    title: qsTr("LUNARA")
 
     StackView
     {
@@ -18,6 +18,17 @@ Window {
     {
         id: login
         Login
+        {
+            onLoginSuccess: {
+                pageLoader.replace(upload)
+            }
+        }
+    }
+
+    Component
+    {
+        id: upload
+        Upload
         {
 
         }

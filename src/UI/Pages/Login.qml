@@ -2,8 +2,24 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Controls.Basic
+import LUNARA 1.0
 
 Item {
+    id: root
+
+    property string email: ""
+    property string password: ""
+
+    signal loginSuccess()
+
+    Connections
+    {
+        target: App
+        onLoginSuccessful:
+        {
+            root.loginSuccess()
+        }
+    }
 
     Rectangle
     {
@@ -111,6 +127,7 @@ Item {
                         rightPadding: 10
                         anchors.fill: parent
                         background: null
+                        onTextChanged: email = text
                     }
                 }
 
@@ -136,6 +153,7 @@ Item {
                         anchors.fill: parent
                         background: null
                         echoMode: TextInput.Password
+                        onTextChanged: password = text
                     }
                 }
 
@@ -202,6 +220,19 @@ Item {
                         font.pixelSize: 17
                         color: "#f2f2f2"
                         anchors.centerIn: parent
+                    }
+
+                    MouseArea
+                    {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+
+                        onClicked:
+                        {
+                            console.log("SignIn button clicked!")
+                            App.login(email, password);
+                            // pageLoader.replace(upload)
+                        }
                     }
                 }
             }

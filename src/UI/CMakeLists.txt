@@ -4,4 +4,5 @@ qt_add_qml_module(UIModule
     STATIC
     QML_FILES Main/main.qml
     QML_FILES Pages/Login.qml
+    QML_FILES Pages/Upload.qml
 )
