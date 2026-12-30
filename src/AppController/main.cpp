@@ -2,6 +2,7 @@
 #include <QQmlApplicationEngine>
 #include <QObject>
 #include "App.hpp"
+
 // #include "LoginAuthentication.hpp"
 
 int main(int argc, char *argv[])

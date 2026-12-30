@@ -232,6 +232,7 @@ Item {
                             console.log("SignIn button clicked!")
                             App.login(email, password);
                             // pageLoader.replace(upload)
+
                         }
                     }
                 }
