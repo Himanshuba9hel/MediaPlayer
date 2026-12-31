@@ -15,7 +15,7 @@ Item {
     Connections
     {
         target: App
-        onLoginSuccessful:
+        function onLoginSuccessful()
         {
             root.loginSuccess()
         }
@@ -162,6 +162,7 @@ Item {
                         id: rememberMe
                         text: qsTr("Remember me")
                         checked: false
+                        onCheckedChanged: App.setRemember(checked)
                         font.pixelSize: forgetPassword.font.pixelSize
                         font.family: forgetPassword.font.family
 

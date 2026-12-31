@@ -1,11 +1,27 @@
 import QtQuick
 import QtQuick.Controls
 import "../Pages"
+import LUNARA 1.0
+
 Window {
     width: 1920
     height: 1080
     visible: true
     title: qsTr("LUNARA")
+
+    Connections
+    {
+        target: App
+        function onFetchProfileSuccessful(user, email)
+        {
+            pageLoader.replace(upload)
+        }
+    }
+
+    Component.onCompleted:
+    {
+        App.tryAutoLogin();
+    }
 
     StackView
     {

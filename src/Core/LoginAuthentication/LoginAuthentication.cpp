@@ -127,7 +127,6 @@ void LoginAuthentication::storeToken()
     // it individually. And it run for 'Remember Me' button
     // which is used rarely as compare to other feature
 
-    QSettings token;
     QSettings settings = createSettings();
     settings.setValue(QStringLiteral("auth/token"), m_token);
     settings.sync();

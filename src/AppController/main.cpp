@@ -8,9 +8,9 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    // app.setOrganizationName(QStringLiteral("MediaPlayerOrg"));
-    // app.setApplicationName(QStringLiteral("MediaPlayer"));
-    // app.setOrganizationDomain(QStringLiteral("mediaplayer.local")); // helpful on macOS/Linux
+    app.setOrganizationName(QStringLiteral("MediaPlayerOrg"));
+    app.setApplicationName(QStringLiteral("MediaPlayer"));
+    app.setOrganizationDomain(QStringLiteral("mediaplayer.local")); // helpful on macOS/Linux
 
     QQmlApplicationEngine engine;
 
