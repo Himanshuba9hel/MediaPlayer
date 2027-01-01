@@ -19,8 +19,10 @@ void ThemeManager::loadTheme()
     }
 
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+
     QJsonObject object = doc.object();
     QVariantMap dict = object.toVariantMap();
     QVariantMap rawTheme = dict["theme"].toMap();
+    QVariantMap dict = doc.toVariant();
 
 }
